@@ -13,7 +13,8 @@
       --soft-accent: #fff3ee;
       --kid-bg: #eef7f2;
       --kid-text: #1b6b46;
-      --budget-bg: #f0f4f8;
+      --disney-bg: #f3f0ff;
+      --disney-text: #5b3cc4;
       --text: #22262a;
       --muted: #667085;
       --border: #e5e7eb;
@@ -224,12 +225,72 @@
     }
 
     .tip {
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 0.84rem;
       color: var(--muted);
       background: #f9fafb;
-      padding: 6px 10px;
+      padding: 8px 12px;
       border-radius: 8px;
+    }
+
+    .show-schedule-box {
+      margin-top: 12px;
+      background: var(--disney-bg);
+      border: 1px solid #dfd7fb;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .show-schedule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .show-schedule-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--disney-text);
+    }
+
+    .show-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .show-table th,
+    .show-table td {
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 1px solid #ece8fa;
+    }
+
+    .show-table th {
+      background: #ebe4ff;
+      color: var(--disney-text);
+      font-weight: 700;
+    }
+
+    .show-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .show-name-cell {
+      font-weight: 600;
+      color: #22262a;
+      white-space: nowrap;
+    }
+
+    .show-time-cell {
+      color: #4b5563;
+      font-variant-numeric: tabular-nums;
     }
 
     .badge {
@@ -252,7 +313,7 @@
       background: #fff;
       color: #374151;
       font-size: 0.74rem;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -261,6 +322,22 @@
     .copy-btn:hover {
       background: #f3f4f6;
       border-color: #9ca3af;
+    }
+
+    .disney-btn {
+      border: none;
+      background: var(--disney-text);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .disney-btn:hover {
+      opacity: 0.9;
     }
 
     .food-grid {
@@ -337,6 +414,9 @@
       .timeline-item {
         grid-template-columns: 1fr;
         gap: 4px;
+      }
+      .show-name-cell {
+        white-space: normal;
       }
     }
   </style>
@@ -429,11 +509,53 @@
             <div class="spot-title">
               上海迪士尼樂園 <span class="badge badge-kid">早享卡衝刺</span>
               <button class="copy-btn" onclick="copyText('上海迪士尼樂園')">複製／導航</button>
+              <button class="disney-btn" onclick="openDisneyApp()">開啟上海迪士尼 App</button>
             </div>
             <p class="spot-desc">一早直接叫車前往迪士尼（車程極近，比等接駁車更準時配合早享卡入園）。</p>
             <div class="tip">
-              <strong>指定必玩清單：</strong>狐狸洞玲娜貝兒見面會、瘋狂動物城熱力追蹤、加勒比海盜、晶彩奇航、七個小矮人礦山車。<br/>
-              <strong>6歲小女孩順遊推薦：</strong>冰雪奇緣：歡唱盛會（室內吹暖氣＋飄雪合唱）、漫遊童話時光（城堡內白雪公主互動）、奇夢之光幻影秀煙火。
+              <strong>指定必玩清單：</strong>狐狸洞玲娜貝兒見面會、瘋狂動物城熱力追蹤、加勒比海盜、晶彩奇航、七個小矮人礦山車、漫遊童話時光。
+            </div>
+
+            <!-- 表演演出時間表 -->
+            <div class="show-schedule-box">
+              <div class="show-schedule-header">
+                <span class="show-schedule-title">當日表演＆巡遊時間表（隨時對照）</span>
+                <button class="disney-btn" onclick="openDisneyApp()">查看即時動態 ➔</button>
+              </div>
+              <table class="show-table">
+                <thead>
+                  <tr>
+                    <th>表演名稱</th>
+                    <th>演出時間</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="show-name-cell">奇想之心城堡秀</td>
+                    <td class="show-time-cell">10:10、11:30、13:35、15:15</td>
+                  </tr>
+                  <tr>
+                    <td class="show-name-cell">冰雪奇緣歡唱盛會</td>
+                    <td class="show-time-cell">11:30、13:15、14:00、14:45、15:30、16:30</td>
+                  </tr>
+                  <tr>
+                    <td class="show-name-cell">友誼號：達菲和朋友的巡遊</td>
+                    <td class="show-time-cell">15:35</td>
+                  </tr>
+                  <tr>
+                    <td class="show-name-cell">迪士尼奇幻冬日巡遊</td>
+                    <td class="show-time-cell">18:15</td>
+                  </tr>
+                  <tr>
+                    <td class="show-name-cell">奇夢之光幻影秀</td>
+                    <td class="show-time-cell">20:30</td>
+                  </tr>
+                  <tr>
+                    <td class="show-name-cell">10歲生日特別歡慶</td>
+                    <td class="show-time-cell">20:45</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </li>
@@ -441,7 +563,7 @@
           <div class="time">21:30–22:00</div>
           <div>
             <div class="spot-title">搭接駁車回客萊福諾富特</div>
-            <p class="spot-desc">看完煙火後搭乘飯店接駁車返回諾富特好好休息。</p>
+            <p class="spot-desc">看完 20:30 幻影秀與 20:45 特別歡慶後，搭乘飯店接駁車返回諾富特好好休息。</p>
           </div>
         </li>
       </ul>
@@ -558,7 +680,7 @@
               新場古鎮半日遊 <span class="badge badge-kid">原汁原味水鄉</span>
               <button class="copy-btn" onclick="copyText('上海新場古鎮')">複製／導航</button>
             </div>
-            <p class="spot-desc">不用跑蘇州也能體驗江南水鄉！新場古鎮位於浦東，保有明清石板街、小橋流水與老茶館，步調悠閒，帶 6 歲小孩吃道地海棠糕、下沙燒賣與湯圓最對味。</p>
+            <p class="spot-desc">新場古鎮位於浦東，保有明清石板街、小橋流水與老茶館，步調悠閒，帶 6 歲小孩吃道地海棠糕、下沙燒賣與湯圓最對味。</p>
           </div>
         </li>
         <li class="timeline-item">
@@ -690,6 +812,11 @@
       toast.textContent = msg;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    function openDisneyApp() {
+      // 透過上海迪士尼官方 Universal Links 網址觸發跳轉至已安裝的官方 App（未安裝則開啟官網）
+      window.location.href = 'https://www.shanghaidisneyresort.com/';
     }
 
     function copyText(text) {
