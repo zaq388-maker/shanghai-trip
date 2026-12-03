@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>12/20–12/24 上海・蘇州 親子五天四夜旅遊攻略</title>
+  <title>12/20–12/24 上海親子五天四夜旅遊攻略</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -13,6 +13,7 @@
       --soft-accent: #fff3ee;
       --kid-bg: #eef7f2;
       --kid-text: #1b6b46;
+      --budget-bg: #f0f4f8;
       --text: #22262a;
       --muted: #667085;
       --border: #e5e7eb;
@@ -54,6 +55,34 @@
       max-width: 960px;
       margin: 0 auto;
       padding: 20px 16px 64px;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .budget-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .budget-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .budget-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
     }
 
     .alert-box {
@@ -314,18 +343,34 @@
 </head>
 <body>
   <header>
-    <h1>上海・蘇州 親子五天四夜旅遊攻略</h1>
+    <h1>上海親子五天四夜純玩旅遊攻略</h1>
     <p>12/20（週日）— 12/24（週四）｜一家三口（含 6 歲小女孩）｜連住客萊福諾富特</p>
   </header>
 
   <div class="container">
+    <!-- 預算總覽 -->
+    <div class="budget-grid">
+      <div class="budget-card">
+        <div class="budget-label">12/20–24 來回機票</div>
+        <div class="budget-val">約 NT$ 31,000</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-label">客萊福諾富特（四晚）</div>
+        <div class="budget-val">約 NT$ 11,000</div>
+      </div>
+      <div class="budget-card">
+        <div class="budget-label">迪士尼門票（三人）</div>
+        <div class="budget-val">約 NT$ 6,000</div>
+      </div>
+    </div>
+
     <!-- 行前關鍵提醒 -->
     <div class="alert-box">
       <h2>行前關鍵提醒</h2>
       <ul>
-        <li><strong>12/20 晚上 18:30 抵達：</strong>先至客萊福諾富特辦理入住放行李，接著進市區看外灘與東方明珠夜景；冬季景觀燈通常於 <strong>22:00</strong> 關閉，建議 21:30 前完成拍照。</li>
-        <li><strong>12/21（週一）豫園公休：</strong>豫園內園週一不開放，但外圍豫園老街、九曲橋、漢服館與南翔饅頭店皆照常營業，穿漢服拍照完全不受影響。</li>
-        <li><strong>12/23 蘇州交通：</strong>已移除車程過遠的烏鎮，改於平江路體驗江南手搖船。飯店接駁車僅往返迪士尼與機場，從蘇州搭高鐵回上海後，建議改搭計程車或地鐵 11 號線回飯店。</li>
+        <li><strong>12/21（週一）迪士尼早享卡：</strong>早享卡通常可提前 1 小時入園，建議 07:00 左右叫車出發，搶先衝瘋狂動物城熱力追蹤與小矮人過山車。</li>
+        <li><strong>12/22（週二）豫園全開：</strong>調整到週二去豫園剛好避開週一公休，古典園林內園與九曲橋全數正常開放，穿漢服拍照最美！</li>
+        <li><strong>外灘點燈時間：</strong>冬季外灘萬國建築群與陸家嘴通常於 <strong>18:00</strong> 點燈（22:00 熄燈），傍晚過去時間剛剛好。</li>
         <li><strong>導航使用提示：</strong>請在 Safari 瀏覽器開啟本頁，點擊「複製／導航」按鈕即可直接喚醒高德地圖設定目的地。</li>
       </ul>
     </div>
@@ -333,11 +378,11 @@
     <!-- 快速導覽 -->
     <div class="nav-tabs">
       <button class="tab-btn active" onclick="scrollToSection('itinerary', this)">每日行程</button>
-      <button class="tab-btn" onclick="scrollToSection('day1', this)">Day 1 外灘・明珠夜景</button>
-      <button class="tab-btn" onclick="scrollToSection('day2', this)">Day 2 豫園漢服・水族館</button>
-      <button class="tab-btn" onclick="scrollToSection('day3', this)">Day 3 迪士尼</button>
-      <button class="tab-btn" onclick="scrollToSection('day4', this)">Day 4 蘇州一日</button>
-      <button class="tab-btn" onclick="scrollToSection('day5', this)">Day 5 武康・新天地</button>
+      <button class="tab-btn" onclick="scrollToSection('day1', this)">Day 1 抵達入住</button>
+      <button class="tab-btn" onclick="scrollToSection('day2', this)">Day 2 迪士尼早享</button>
+      <button class="tab-btn" onclick="scrollToSection('day3', this)">Day 3 豫園・外灘</button>
+      <button class="tab-btn" onclick="scrollToSection('day4', this)">Day 4 LV大船・新天地</button>
+      <button class="tab-btn" onclick="scrollToSection('day5', this)">Day 5 新場古鎮・比斯特</button>
       <button class="tab-btn" onclick="scrollToSection('food', this)">美食（依地點）</button>
     </div>
 
@@ -347,29 +392,25 @@
     <!-- Day 1 -->
     <div id="day1" class="day-card">
       <div class="day-header">
-        <h3>Day 1｜12/20（週日）晚上 18:30 抵達上海・Check-in・外灘＆東方明珠夜景</h3>
+        <h3>Day 1｜12/20（週日）晚上 18:40 抵達上海 ➔ 飯店 Check-in</h3>
         <span class="day-tag">宿：上海客萊福諾富特酒店</span>
       </div>
       <ul class="timeline">
         <li class="timeline-item">
-          <div class="time">18:30–19:45</div>
+          <div class="time">18:40–19:50</div>
           <div>
             <div class="spot-title">
-              抵達上海 ➔ 客萊福諾富特 Check-in
+              抵達上海浦東機場 ➔ 搭乘 19:50 接駁車
               <button class="copy-btn" onclick="copyText('上海客萊福諾富特酒店')">複製／導航</button>
             </div>
-            <p class="spot-desc">晚上 6:30 抵達上海後，直接搭車前往客萊福諾富特辦理入住、放置大件行李並稍作梳洗。</p>
+            <p class="spot-desc">18:40 航班落地入境提領行李後，前往集合點搭乘 <strong>19:50</strong> 飯店接駁車前往客萊福諾富特辦理入住。</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="time">20:15–21:45</div>
+          <div class="time">20:30–22:00</div>
           <div>
-            <div class="spot-title">
-              外灘萬國建築群＆東方明珠夜景
-              <button class="copy-btn" onclick="copyText('上海外灘觀景平台')">複製／導航</button>
-            </div>
-            <p class="spot-desc">輕裝打車前往外灘，在江邊步道欣賞黃浦江對岸閃耀的東方明珠電視塔與陸家嘴三件套夜景（冬季 22:00 熄燈），順便在周邊簡單吃點宵夜或熱飲後回飯店休息。</p>
-            <div class="tip">小提醒：12 月夜晚江邊風大，記得幫 6 歲小女孩戴好毛帽與圍巾保暖。</div>
+            <div class="spot-title">入住整頓＆早點休息</div>
+            <p class="spot-desc">辦理 Check-in、整理隔天迪士尼隨身背包與親子穿搭，讓 6 歲小女孩早點就寢，為明天早享卡養足精神！</p>
           </div>
         </li>
       </ul>
@@ -378,48 +419,29 @@
     <!-- Day 2 -->
     <div id="day2" class="day-card">
       <div class="day-header">
-        <h3>Day 2｜12/21（週一）豫園漢服變裝・蟹黃麵・水族館・南翔饅頭店</h3>
+        <h3>Day 2｜12/21（週一）上海迪士尼一日遊（早享卡）</h3>
         <span class="day-tag">宿：上海客萊福諾富特酒店</span>
       </div>
       <ul class="timeline">
         <li class="timeline-item">
-          <div class="time">09:30–12:00</div>
+          <div class="time">07:15–21:30</div>
           <div>
             <div class="spot-title">
-              上午漢服變裝體驗 <span class="badge badge-kid">古裝小公主</span>
-              <button class="copy-btn" onclick="copyText('上海豫園商城')">複製／導航</button>
+              上海迪士尼樂園 <span class="badge badge-kid">早享卡衝刺</span>
+              <button class="copy-btn" onclick="copyText('上海迪士尼樂園')">複製／導航</button>
             </div>
-            <p class="spot-desc">三家口碑漢服館擇一預約：<strong>漢儀華裳</strong>、<strong>秋箋語漢</strong>、<strong>芳華似錦</strong>。換裝做完妝造後，直接在豫園老街與九曲橋周邊拍親子古風寫真。</p>
+            <p class="spot-desc">一早直接叫車前往迪士尼（車程極近，比等接駁車更準時配合早享卡入園）。</p>
+            <div class="tip">
+              <strong>指定必玩清單：</strong>狐狸洞玲娜貝兒見面會、瘋狂動物城熱力追蹤、加勒比海盜、晶彩奇航、七個小矮人礦山車。<br/>
+              <strong>6歲小女孩順遊推薦：</strong>冰雪奇緣：歡唱盛會（室內吹暖氣＋飄雪合唱）、漫遊童話時光（城堡內白雪公主互動）、奇夢之光幻影秀煙火。
+            </div>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="time">12:00–13:30</div>
+          <div class="time">21:30–22:00</div>
           <div>
-            <div class="spot-title">
-              午餐：蟹黃麵 <span class="badge">必吃</span>
-              <button class="copy-btn" onclick="copyText('蟹叁寳 豫園')">複製／導航</button>
-            </div>
-            <p class="spot-desc">在豫園周邊品嚐濃郁現拆蟹黃拌麵／撈飯，孩子若不吃蟹黃也可加點清湯麵或小點心。</p>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="time">14:00–17:00</div>
-          <div>
-            <div class="spot-title">
-              上海海洋水族館＆迪士尼旗艦店 <span class="badge badge-kid">6歲女孩推薦</span>
-              <button class="copy-btn" onclick="copyText('上海海洋水族館')">複製／導航</button>
-            </div>
-            <p class="spot-desc">歸還漢服後，打車約 10 分鐘過江到陸家嘴逛<strong>上海海洋水族館</strong>（超長海底隧道、企鵝與水母區，營業至 18:00），順道逛隔壁<strong>迪士尼中國旗艦店</strong>挑髮箍，為明天迪士尼暖身。</p>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="time">17:30–19:30</div>
-          <div>
-            <div class="spot-title">
-              晚餐：南翔饅頭店＆豫園夜景
-              <button class="copy-btn" onclick="copyText('南翔饅頭店 豫園店')">複製／導航</button>
-            </div>
-            <p class="spot-desc">傍晚返回豫園欣賞點燈後的金碧輝煌建築群，在百年老字號南翔饅頭店享用招牌鮮肉小籠與蟹黃灌湯包，吃飽後返回飯店養足精神。</p>
+            <div class="spot-title">搭接駁車回客萊福諾富特</div>
+            <p class="spot-desc">看完煙火後搭乘飯店接駁車返回諾富特好好休息。</p>
           </div>
         </li>
       </ul>
@@ -428,29 +450,48 @@
     <!-- Day 3 -->
     <div id="day3" class="day-card">
       <div class="day-header">
-        <h3>Day 3｜12/22（週二）上海迪士尼樂園全天暢玩</h3>
+        <h3>Day 3｜12/22（週二）豫園漢服變裝・蟹黃麵・南京東路・外灘點燈</h3>
         <span class="day-tag">宿：上海客萊福諾富特酒店</span>
       </div>
       <ul class="timeline">
         <li class="timeline-item">
-          <div class="time">08:00–21:30</div>
+          <div class="time">09:30–12:30</div>
           <div>
             <div class="spot-title">
-              上海迪士尼樂園 <span class="badge badge-kid">全天重點</span>
-              <button class="copy-btn" onclick="copyText('上海迪士尼樂園')">複製／導航</button>
+              上午漢服變裝體驗＆逛豫園園林 <span class="badge badge-kid">古裝小公主</span>
+              <button class="copy-btn" onclick="copyText('上海豫園')">複製／導航</button>
             </div>
-            <p class="spot-desc">搭乘飯店免費接駁車或叫車前往（車程極近）。建議提前下載官方 App 掌握排隊時間，園區內亦可租借兒童推車節省 6 歲孩子體力。</p>
-            <div class="tip">
-              <strong>必玩清單：</strong>狐狸洞玲娜貝兒見面會、瘋狂動物城熱力追蹤、加勒比海盜、晶彩奇航、七個小矮人礦山車。<br/>
-              <strong>加碼親子夢幻項目：</strong>冰雪奇緣：歡唱盛會（室內吹暖氣＋飄雪合唱）、漫遊童話時光（城堡內白雪公主互動）、夜間幻想曲旋轉木馬、奇夢之光幻影秀煙火。
-            </div>
+            <p class="spot-desc">三家口碑漢服館擇一預約：<strong>漢儀華裳</strong>、<strong>秋箋語漢</strong>、<strong>芳華似錦</strong>。週二豫園古典園林正常開放，穿漢服逛假山亭台與九曲橋拍照超級出片！</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="time">21:30–22:00</div>
+          <div class="time">12:30–13:45</div>
           <div>
-            <div class="spot-title">搭接駁車回客萊福諾富特</div>
-            <p class="spot-desc">看完煙火後搭飯店接駁車或叫車回飯店休息。</p>
+            <div class="spot-title">
+              午餐：蟹黃麵 <span class="badge">必吃</span>
+              <button class="copy-btn" onclick="copyText('蟹叁寳 豫園')">複製／導航</button>
+            </div>
+            <p class="spot-desc">在豫園或南京東路周邊品嚐現拆濃郁蟹黃拌麵／撈飯，亦可加點南翔小籠包讓 6 歲小孩一起享用。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="time">14:15–17:30</div>
+          <div>
+            <div class="spot-title">
+              C羅大雕像地標＆南京東路三麗鷗店 <span class="badge badge-kid">6歲女孩最愛</span>
+              <button class="copy-btn" onclick="copyText('三麗鷗 南京東路旗艦店')">複製／導航</button>
+            </div>
+            <p class="spot-desc">前往南京東路步行街打卡<strong>C羅大雕像地標</strong>，接著帶小女孩逛超夢幻的<strong>南京東路三麗鷗店</strong>（庫洛米、大耳狗、Hello Kitty 周邊滿載）及周邊 M&amp;M's 巧克力世界。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="time">17:45–20:30</div>
+          <div>
+            <div class="spot-title">
+              外灘 18:00 點燈・東方明珠・迪士尼旗艦店
+              <button class="copy-btn" onclick="copyText('上海外灘觀景平台')">複製／導航</button>
+            </div>
+            <p class="spot-desc">步行至外灘迎接 <strong>18:00</strong> 準時亮燈的萬國建築群與對岸<strong>東方明珠</strong>夜景；亦可搭 2 元黃浦江輪渡或打車過江逛陸家嘴<strong>迪士尼中國旗艦店</strong>，結束後返回飯店。</p>
           </div>
         </li>
       </ul>
@@ -459,58 +500,38 @@
     <!-- Day 4 -->
     <div id="day4" class="day-card">
       <div class="day-header">
-        <h3>Day 4｜12/23（週三）蘇州高鐵一日遊（已移除烏鎮）</h3>
+        <h3>Day 4｜12/23（週三）LV大船・武康路・新天地聖誕市集</h3>
         <span class="day-tag">宿：上海客萊福諾富特酒店</span>
       </div>
       <ul class="timeline">
         <li class="timeline-item">
-          <div class="time">08:00–09:30</div>
+          <div class="time">10:00–11:30</div>
           <div>
             <div class="spot-title">
-              高鐵：上海站 ➔ 蘇州站
-              <button class="copy-btn" onclick="copyText('蘇州火車站')">複製／導航</button>
+              LV 大船地標打卡（前灘太古里 / 靜安路易號）
+              <button class="copy-btn" onclick="copyText('上海前灘太古里')">複製／導航</button>
             </div>
-            <p class="spot-desc">搭高鐵約 25–30 分鐘抵達蘇州站，出站打車 10–15 分鐘直達園林區。</p>
+            <p class="spot-desc">打卡話題十足的 LV 巨輪造型裝置建築，周邊空間寬敞好逛，很適合拍全家福時尚大片。</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="time">09:45–12:00</div>
+          <div class="time">12:00–14:00</div>
           <div>
             <div class="spot-title">
-              獅子林（或拙政園二擇一） <span class="badge badge-kid">天然假山迷宮</span>
-              <button class="copy-btn" onclick="copyText('蘇州獅子林')">複製／導航</button>
+              武康大樓＆武康路・安福路漫步 <span class="badge badge-kid">文青街拍</span>
+              <button class="copy-btn" onclick="copyText('上海武康大樓')">複製／導航</button>
             </div>
-            <p class="spot-desc">帶 6 歲孩子首推「獅子林」，太湖石假山群就像超大型探險迷宮，牽著孩子一起鑽洞找出口非常有趣！若大人想看江南最大古典名園，也可改選步行可達的拙政園。</p>
+            <p class="spot-desc">拍經典船型百年建築<strong>武康大樓</strong>，沿著梧桐樹影散步武康路與相連的安福路，逛可愛文創小店、買杯熱咖啡與可麗餅小點。</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="time">12:00–13:30</div>
+          <div class="time">14:30–19:30</div>
           <div>
             <div class="spot-title">
-              午餐：裕興記麵館（蘇式蟹黃麵）
-              <button class="copy-btn" onclick="copyText('裕興記麵館 西北街店')">複製／導航</button>
+              上海新天地＆聖誕市集・逛街買伴手禮
+              <button class="copy-btn" onclick="copyText('上海新天地北里')">複製／導航</button>
             </div>
-            <p class="spot-desc">品嚐冬季限定的禿黃油拌麵／蟹粉麵，搭配清甜燜肉或爆魚澆頭，小朋友接受度也很高。</p>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="time">13:30–16:30</div>
-          <div>
-            <div class="spot-title">
-              平江路散步＆搭江南手搖船 <span class="badge badge-kid">取代烏鎮搭船</span>
-              <button class="copy-btn" onclick="copyText('蘇州平江路歷史街區')">複製／導航</button>
-            </div>
-            <p class="spot-desc">從獅子林步行即達平江路，體驗水鄉搖櫓船（不用奔波去烏鎮也能享受小橋流水），沿途吃啞巴生煎、買糖葫蘆或桂花糕。</p>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <div class="time">17:00–19:00</div>
-          <div>
-            <div class="spot-title">
-              七里山塘夜景 ➔ 高鐵返上海
-              <button class="copy-btn" onclick="copyText('七里山塘景區')">複製／導航</button>
-            </div>
-            <p class="spot-desc">打車 15 分鐘到山塘街看紅燈籠倒映河面的夢幻夜景，約 19:30 搭高鐵回上海，抵達後打車或搭地鐵 11 號線回客萊福諾富特。</p>
+            <p class="spot-desc">12/23 正值聖誕前夕，新天地石庫門街區與周邊<strong>聖誕市集</strong>充滿節日燈飾與聖誕樹造景！可在新天地吃 <strong>Shake Shack</strong>、逛設計師選物店並採買上海特色伴手禮。</p>
           </div>
         </li>
       </ul>
@@ -519,38 +540,45 @@
     <!-- Day 5 -->
     <div id="day5" class="day-card">
       <div class="day-header">
-        <h3>Day 5｜12/24（週四）親子博物館／武康路・新天地・返台</h3>
-        <span class="day-tag">晚上搭機返台</span>
+        <h3>Day 5｜12/24（週四）悠哉早餐・新場古鎮半日遊・比斯特購物村 ➔ 返台</h3>
+        <span class="day-tag">19:50 班機返台（17:30 抵機場）</span>
       </div>
       <ul class="timeline">
         <li class="timeline-item">
-          <div class="time">09:30–11:30</div>
+          <div class="time">08:30–10:00</div>
           <div>
-            <div class="spot-title">
-              【二選一】上海自然博物館 或 武康大樓＆安福路 <span class="badge badge-kid">6歲女孩推薦</span>
-              <button class="copy-btn" onclick="copyText('上海自然博物館')">複製／導航</button>
-            </div>
-            <p class="spot-desc">退房寄放行李後，若孩子喜歡恐龍與動物，強烈推薦上午去<strong>上海自然博物館</strong>；若偏好逛街拍照，可直接拍<strong>武康大樓</strong>並散步至<strong>安福路</strong>逛可愛文創小店與吃可麗餅。</p>
+            <div class="spot-title">飯店悠哉吃早餐＆退房寄放行李</div>
+            <p class="spot-desc">最後一天不趕行程，在客萊福諾富特悠哉享用早餐並整理行李退房（行李可先寄放飯店櫃台，傍晚回飯店拿再直奔浦東機場）。</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="time">12:00–15:30</div>
+          <div class="time">10:30–13:00</div>
           <div>
             <div class="spot-title">
-              上海新天地逛街＆午餐（Shake Shack）
-              <button class="copy-btn" onclick="copyText('Shake Shack 上海新天地店')">複製／導航</button>
+              新場古鎮半日遊 <span class="badge badge-kid">原汁原味水鄉</span>
+              <button class="copy-btn" onclick="copyText('上海新場古鎮')">複製／導航</button>
             </div>
-            <p class="spot-desc">12/24 平安夜的新天地聖誕氛圍超濃！在石庫門洋房區吃 Shake Shack 漢堡與薯條，接著悠閒逛街拍照，並順路至人民廣場採買國際飯店蝴蝶酥伴手禮。</p>
+            <p class="spot-desc">不用跑蘇州也能體驗江南水鄉！新場古鎮位於浦東，保有明清石板街、小橋流水與老茶館，步調悠閒，帶 6 歲小孩吃道地海棠糕、下沙燒賣與湯圓最對味。</p>
           </div>
         </li>
         <li class="timeline-item">
-          <div class="time">傍晚</div>
+          <div class="time">13:30–16:45</div>
           <div>
             <div class="spot-title">
-              前往機場搭機返台
+              比斯特上海購物村＆聖誕下午茶
+              <button class="copy-btn" onclick="copyText('比斯特上海購物村')">複製／導航</button>
+            </div>
+            <p class="spot-desc">緊鄰迪士尼度假區與諾富特酒店的歐風湖畔 Outlet！12/24 平安夜園區充滿浪漫聖誕氛圍，適合做最後精品／童裝補貨，並坐下來享用精緻<strong>聖誕下午茶</strong>。</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <div class="time">17:00–19:50</div>
+          <div>
+            <div class="spot-title">
+              17:30 抵達浦東機場 ➔ 19:50 搭機返台
               <button class="copy-btn" onclick="copyText('上海浦東國際機場')">複製／導航</button>
             </div>
-            <p class="spot-desc">預留起飛前 3 小時出發前往機場，平安夜市區易塞車，建議提早叫車或改搭地鐵轉磁浮列車。</p>
+            <p class="spot-desc">約 16:45 離開比斯特（回飯店取行李或直接帶行李前往），比斯特距離浦東機場僅約 20 分鐘車程，<strong>17:30</strong> 從容抵達機場辦理登機，搭乘 <strong>19:50</strong> 班機平安返台。</p>
           </div>
         </li>
       </ul>
@@ -562,27 +590,27 @@
     <div class="food-grid">
       <!-- 地點 1 -->
       <div class="food-card">
-        <h3>1. 豫園＆外灘周邊</h3>
-        <div class="food-item">
-          <div class="food-name">
-            <span>南翔饅頭店</span>
-            <button class="copy-btn" onclick="copyText('南翔饅頭店 豫園店')">複製／導航</button>
-          </div>
-          <p class="food-note">豫園百年老字號，必點鮮肉小籠、蟹黃灌湯包，適合安排在 Day 2 晚餐。</p>
-        </div>
+        <h3>1. 豫園＆南京東路・外灘周邊</h3>
         <div class="food-item">
           <div class="food-name">
             <span>蟹叁寳・蟹黃撈飯/麵 <span class="badge">蟹黃麵</span></span>
             <button class="copy-btn" onclick="copyText('蟹叁寳 豫園')">複製／導航</button>
           </div>
-          <p class="food-note">豫園與外灘周邊人氣蟹黃名店，滿滿現拆蟹黃拌麵香氣濃郁。</p>
+          <p class="food-note">豫園與南京東路周邊人氣蟹黃名店，滿滿現拆蟹黃拌麵香氣濃郁。</p>
         </div>
         <div class="food-item">
           <div class="food-name">
-            <span>綠波廊</span>
-            <button class="copy-btn" onclick="copyText('綠波廊 豫園')">複製／導航</button>
+            <span>南翔饅頭店</span>
+            <button class="copy-btn" onclick="copyText('南翔饅頭店 豫園店')">複製／導航</button>
           </div>
-          <p class="food-note">精緻海派茶點，招牌眉毛酥、桂花拉糕、棗泥酥，適合下午墊胃。</p>
+          <p class="food-note">豫園百年老字號，必點鮮肉小籠、蟹黃灌湯包，小朋友接受度極高。</p>
+        </div>
+        <div class="food-item">
+          <div class="food-name">
+            <span>萊萊小籠・喬艾（南京東路/人民廣場）</span>
+            <button class="copy-btn" onclick="copyText('萊萊小籠 天津路')">複製／導航</button>
+          </div>
+          <p class="food-note">現包現蒸的純蟹粉小籠與蟹粉鮮肉小籠，搭配薑絲醋鮮美不膩。</p>
         </div>
       </div>
 
@@ -594,32 +622,13 @@
             <span>桂滿隴</span>
             <button class="copy-btn" onclick="copyText('桂滿隴 迪士尼小鎮')">複製／導航</button>
           </div>
-          <p class="food-note">憑迪士尼票根可自由進出小鎮用餐，江浙菜選擇多、帶小孩吃比園區內划算。</p>
+          <p class="food-note">憑迪士尼票根可自由進出小鎮用餐，江浙菜選擇多、帶 6 歲小孩吃比園區內划算。</p>
         </div>
       </div>
 
       <!-- 地點 3 -->
       <div class="food-card">
-        <h3>3. 蘇州（獅子林／平江路／山塘街）</h3>
-        <div class="food-item">
-          <div class="food-name">
-            <span>裕興記麵館 <span class="badge">蟹黃麵</span></span>
-            <button class="copy-btn" onclick="copyText('裕興記麵館 西北街店')">複製／導航</button>
-          </div>
-          <p class="food-note">蘇式麵老字號，冬季必點禿黃油拌麵／蟹粉麵，搭配燜肉澆頭小朋友也愛。</p>
-        </div>
-        <div class="food-item">
-          <div class="food-name">
-            <span>啞巴生煎（臨頓路）</span>
-            <button class="copy-btn" onclick="copyText('啞巴生煎 臨頓路店')">複製／導航</button>
-          </div>
-          <p class="food-note">平江路周邊人氣小吃，底部金黃酥脆、微甜爆汁，配泡泡小餛飩很對味。</p>
-        </div>
-      </div>
-
-      <!-- 地點 4 -->
-      <div class="food-card">
-        <h3>4. 武康路・安福路＆新天地</h3>
+        <h3>3. 武康路・安福路＆新天地周邊</h3>
         <div class="food-item">
           <div class="food-name">
             <span>Shake Shack（新天地店） <span class="badge">指定必吃</span></span>
@@ -632,7 +641,7 @@
             <span>RAC Coffee &amp; Bar（安福路）</span>
             <button class="copy-btn" onclick="copyText('RAC Coffee 安福路')">複製／導航</button>
           </div>
-          <p class="food-note">人氣網紅早午餐，法式鹹／甜可麗餅深受小朋友與大人喜愛。</p>
+          <p class="food-note">武康路與安福路人氣早午餐，法式鹹／甜可麗餅深受小朋友與大人喜愛。</p>
         </div>
         <div class="food-item">
           <div class="food-name">
@@ -640,6 +649,25 @@
             <button class="copy-btn" onclick="copyText('國際飯店西餅屋')">複製／導航</button>
           </div>
           <p class="food-note">位於人民廣場周邊（距新天地車程約 10 分鐘），招牌原味／芝士蝴蝶酥奶香酥脆。</p>
+        </div>
+      </div>
+
+      <!-- 地點 4 -->
+      <div class="food-card">
+        <h3>4. 新場古鎮＆比斯特上海購物村</h3>
+        <div class="food-item">
+          <div class="food-name">
+            <span>新場古鎮老街小吃</span>
+            <button class="copy-btn" onclick="copyText('上海新場古鎮')">複製／導航</button>
+          </div>
+          <p class="food-note">現烤焦香甜脆的<strong>海棠糕</strong>、湯汁飽滿的<strong>下沙燒賣</strong>與手作酒釀湯圓，邊逛古鎮邊吃超愜意。</p>
+        </div>
+        <div class="food-item">
+          <div class="food-name">
+            <span>比斯特湖畔聖誕下午茶</span>
+            <button class="copy-btn" onclick="copyText('比斯特上海購物村')">複製／導航</button>
+          </div>
+          <p class="food-note">購物村內有多家質感咖啡館與西式甜點餐廳（如 VENCHI 義式冰淇淋、精緻烘焙坊），適合返台前悠哉喝下午茶。</p>
         </div>
       </div>
     </div>
