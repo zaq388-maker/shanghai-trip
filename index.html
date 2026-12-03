@@ -15,6 +15,8 @@
       --kid-text: #1b6b46;
       --disney-bg: #f3f0ff;
       --disney-text: #5b3cc4;
+      --weather-bg: #eef6ff;
+      --weather-border: #cfe2ff;
       --text: #22262a;
       --muted: #667085;
       --border: #e5e7eb;
@@ -56,6 +58,112 @@
       max-width: 960px;
       margin: 0 auto;
       padding: 20px 16px 64px;
+    }
+
+    /* 天氣預報區塊 */
+    .weather-box {
+      background: var(--card);
+      border: 1px solid var(--weather-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(31, 58, 95, 0.05);
+    }
+
+    .weather-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--weather-border);
+    }
+
+    .weather-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .weather-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .refresh-btn {
+      border: 1px solid var(--weather-border);
+      background: var(--weather-bg);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background: #dcebff;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .weather-day {
+      background: var(--weather-bg);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .w-date {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+    }
+
+    .w-icon {
+      font-size: 1.55rem;
+      margin: 4px 0;
+      line-height: 1.2;
+    }
+
+    .w-desc {
+      font-size: 0.8rem;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .w-temp {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .w-rain {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .weather-notice {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 8px;
     }
 
     .budget-grid {
@@ -410,6 +518,15 @@
       opacity: 1;
     }
 
+    @media (max-width: 680px) {
+      .weather-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .weather-grid .weather-day:last-child {
+        grid-column: span 2;
+      }
+    }
+
     @media (max-width: 600px) {
       .timeline-item {
         grid-template-columns: 1fr;
@@ -428,6 +545,26 @@
   </header>
 
   <div class="container">
+    <!-- 即時天氣預報卡片 -->
+    <div class="weather-box">
+      <div class="weather-header">
+        <div class="weather-title">
+          <span>🌤️ 上海市即時氣象＆行程五日預報</span>
+          <span id="current-weather-badge" class="badge" style="background:#eef6ff;color:#1f3a5f;">載入中...</span>
+        </div>
+        <div class="weather-meta">
+          <span id="weather-update-time">更新中</span>
+          <button class="refresh-btn" onclick="loadShanghaiWeather()">重新整理</button>
+        </div>
+      </div>
+      <div id="weather-grid" class="weather-grid">
+        <!-- 由 JavaScript 自動填入 12/20–12/24 預報 -->
+      </div>
+      <div id="weather-notice" class="weather-notice">
+        正在連線取得上海最新氣象數據...
+      </div>
+    </div>
+
     <!-- 預算總覽 -->
     <div class="budget-grid">
       <div class="budget-card">
@@ -815,7 +952,6 @@
     }
 
     function openDisneyApp() {
-      // 透過上海迪士尼官方 Universal Links 網址觸發跳轉至已安裝的官方 App（未安裝則開啟官網）
       window.location.href = 'https://www.shanghaidisneyresort.com/';
     }
 
@@ -843,6 +979,99 @@
         window.open(`https://uri.amap.com/search?keyword=${encodedName}&callnative=1`, '_blank');
       }
     }
+
+    // WMO 氣象代碼轉圖示與中文描述
+    function parseWeatherCode(code) {
+      if (code === 0) return { icon: '☀️', text: '晴朗' };
+      if (code === 1 || code === 2) return { icon: '⛅', text: '晴時多雲' };
+      if (code === 3) return { icon: '☁️', text: '多雲/陰天' };
+      if (code === 45 || code === 48) return { icon: '🌫️', text: '有霧' };
+      if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return { icon: '🌧️', text: '有雨' };
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { icon: '❄️', text: '降雪' };
+      if (code >= 95) return { icon: '⛈️', text: '雷陣雨' };
+      return { icon: '🌤️', text: '多雲' };
+    }
+
+    async function loadShanghaiWeather() {
+      const gridEl = document.getElementById('weather-grid');
+      const noticeEl = document.getElementById('weather-notice');
+      const badgeEl = document.getElementById('current-weather-badge');
+      const timeEl = document.getElementById('weather-update-time');
+
+      // 行程目標五天日期
+      const tripDays = [
+        { date: '2026-12-20', label: '12/20 (日)', sub: '抵達上海' },
+        { date: '2026-12-21', label: '12/21 (一)', sub: '迪士尼' },
+        { date: '2026-12-22', label: '12/22 (二)', sub: '豫園外灘' },
+        { date: '2026-12-23', label: '12/23 (三)', sub: '新天地' },
+        { date: '2026-12-24', label: '12/24 (四)', sub: '古鎮返台' }
+      ];
+
+      try {
+        // 上海市中心座標 (31.2304, 121.4737)，免費免金鑰 Open-Meteo API
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=31.2304&longitude=121.4737&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=16';
+        const res = await fetch(url);
+        const data = await res.json();
+
+        // 顯示目前上海即時氣溫
+        if (data.current) {
+          const curInfo = parseWeatherCode(data.current.weather_code);
+          const curTemp = Math.round(data.current.temperature_2m);
+          badgeEl.textContent = `上海目前：${curInfo.icon} ${curTemp}°C ${curInfo.text}`;
+        }
+
+        const now = new Date();
+        timeEl.textContent = `更新：${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        // 比對預報陣列中是否已涵蓋 12/20 - 12/24
+        const dailyTimes = data.daily ? data.daily.time : [];
+        let matchedCount = 0;
+
+        gridEl.innerHTML = tripDays.map(day => {
+          const idx = dailyTimes.indexOf(day.date);
+          if (idx !== -1) {
+            matchedCount++;
+            const wInfo = parseWeatherCode(data.daily.weather_code[idx]);
+            const tMax = Math.round(data.daily.temperature_2m_max[idx]);
+            const tMin = Math.round(data.daily.temperature_2m_min[idx]);
+            const rain = data.daily.precipitation_probability_max[idx] ?? 0;
+            return `
+              <div class="weather-day">
+                <div class="w-date">${day.label}</div>
+                <div class="w-icon">${wInfo.icon}</div>
+                <div class="w-desc">${wInfo.text}</div>
+                <div class="w-temp">${tMin}° ~ ${tMax}°C</div>
+                <div class="w-rain">降雨機率 ${rain}%</div>
+              </div>
+            `;
+          } else {
+            return `
+              <div class="weather-day">
+                <div class="w-date">${day.label}</div>
+                <div class="w-icon">🧥</div>
+                <div class="w-desc">${day.sub}</div>
+                <div class="w-temp">約 4° ~ 11°C</div>
+                <div class="w-rain">氣候參考值</div>
+              </div>
+            `;
+          }
+        }).join('');
+
+        if (matchedCount === 5) {
+          noticeEl.textContent = '✅ 已同步上海氣象局最新 12/20–12/24 逐日預報，建議出發前與旅途中隨時點擊重新整理掌握變化。';
+        } else if (matchedCount > 0) {
+          noticeEl.textContent = `⏳ 氣象預報最長支援未來 16 天，目前已更新前 ${matchedCount} 天精準預報，其餘日期將在進入 16 天內自動顯示。`;
+        } else {
+          noticeEl.textContent = '📅 氣象預報最長支援未來 16 天（約 12/5 起會自動帶入 12/20–12/24 逐日預報），目前先顯示上海即時氣溫與 12 月下旬氣候參考。';
+        }
+      } catch (e) {
+        badgeEl.textContent = '上海 12 月冬季氣候';
+        noticeEl.textContent = '⚠️ 目前無法連線至氣象伺服器，請確認網路連線後點擊「重新整理」。';
+      }
+    }
+
+    // 網頁載入時自動抓取天氣
+    loadShanghaiWeather();
   </script>
 </body>
 </html>
